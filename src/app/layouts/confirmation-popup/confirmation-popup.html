@@ -1,0 +1,21 @@
+<div class="confirmation-popup">
+  <div class="confirmation-popup__header">
+    <h2 class="confirmation-popup__title">{{ data.title }}</h2>
+  </div>
+
+  <div class="confirmation-popup__body">
+    <p class="confirmation-popup__message">
+      {{ data.message }}
+    </p>
+  </div>
+
+  <div class="confirmation-popup__actions">
+    <button mat-stroked-button type="button" (click)="onCancel()">
+      {{ data.cancelText || 'Cancel' }}
+    </button>
+
+    <button mat-flat-button type="button" class="confirmation-popup__confirm" (click)="onConfirm()">
+      {{ data.confirmText || 'Confirm' }}
+    </button>
+  </div>
+</div>

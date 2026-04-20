@@ -1,0 +1,55 @@
+.confirmation-popup {
+  min-width: 360px;
+  max-width: 440px;
+  padding: 8px 4px 4px;
+}
+
+.confirmation-popup__header {
+  margin-bottom: 12px;
+}
+
+.confirmation-popup__title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.confirmation-popup__body {
+  margin-bottom: 24px;
+}
+
+.confirmation-popup__message {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #64748b;
+}
+
+.confirmation-popup__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.confirmation-popup__confirm {
+  background: #b42318;
+  color: #ffffff;
+}
+
+.confirmation-popup__confirm:hover {
+  background: #97180f;
+}
+
+@media (max-width: 600px) {
+  .confirmation-popup {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .confirmation-popup__actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}

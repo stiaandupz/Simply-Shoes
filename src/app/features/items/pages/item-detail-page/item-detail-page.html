@@ -1,0 +1,114 @@
+<section class="item-detail-page" *ngIf="item() as item">
+  <header class="page-header">
+    <div class="page-header__content">
+      <p class="page-header__eyebrow">Inventory</p>
+      <h1 class="page-header__title">{{ item.name }}</h1>
+      <p class="page-header__subtitle">
+        View item details, stock levels, and operational status.
+      </p>
+    </div>
+
+    <div class="page-header__actions">
+      <a mat-stroked-button routerLink="/items">
+        Back to Items
+      </a>
+
+      <a mat-flat-button [routerLink]="['/items', item.id, 'edit']">
+        Edit Item
+      </a>
+    </div>
+  </header>
+
+  <div class="detail-layout">
+
+    <div class="detail-main">
+      <mat-card class="detail-card">
+        <div class="detail-card__header">
+          <div>
+            <p class="detail-card__eyebrow">Product Details</p>
+            <h2 class="detail-card__title">Item Information</h2>
+          </div>
+        </div>
+
+        <div class="detail-info-grid">
+
+          <div class="detail-info">
+            <span class="detail-info__label">SKU</span>
+            <strong class="detail-info__value">{{ item.id }}</strong>
+          </div>
+
+          <div class="detail-info">
+            <span class="detail-info__label">Name</span>
+            <strong class="detail-info__value">{{ item.name }}</strong>
+          </div>
+
+          <div class="detail-info detail-info--full">
+            <span class="detail-info__label">Description</span>
+            <strong class="detail-info__value detail-info__value--multiline">
+              {{ item.description }}
+            </strong>
+          </div>
+
+          <div class="detail-info">
+            <span class="detail-info__label">Brand</span>
+            <strong class="detail-info__value">{{ item.brand }}</strong>
+          </div>
+
+          <div class="detail-info">
+            <span class="detail-info__label">Gender</span>
+            <strong class="detail-info__value">{{ item.gender }}</strong>
+          </div>
+
+          <div class="detail-info">
+            <span class="detail-info__label">Class</span>
+            <strong class="detail-info__value">{{ item.class }}</strong>
+          </div>
+
+          <div class="detail-info detail-info">
+            <span class="detail-info__label">Created At</span>
+            <strong class="detail-info__value detail-info__value--multiline">
+              {{ item.createdAt }}
+            </strong>
+          </div>
+
+          <div class="detail-info detail-info">
+            <span class="detail-info__label">Updated At</span>
+            <strong class="detail-info__value detail-info__value--multiline">
+              {{ item.updatedAt }}
+            </strong>
+          </div>
+        </div>
+      </mat-card>
+    </div>
+
+    <aside class="detail-sidebar">
+      <mat-card class="detail-card">
+        <div class="detail-card__header">
+          <div>
+            <p class="detail-card__eyebrow">Inventory</p>
+            <h2 class="detail-card__title">Stock Snapshot</h2>
+          </div>
+        </div>
+
+        <div class="metrics-stack">
+          <div class="metric-card">
+            <span class="metric-card__label">On Hand</span>
+            <strong class="metric-card__value">{{ item.qtyOnHand }}</strong>
+          </div>
+
+          <div class="metric-card">
+            <span class="metric-card__label">On Water</span>
+            <strong class="metric-card__value">{{ item.qtyOnWater }}</strong>
+          </div>
+
+          <div class="metric-card">
+            <span class="metric-card__label">On Order</span>
+            <strong class="metric-card__value">{{ item.qtyOnOrder }}</strong>
+          </div>
+        </div>
+      </mat-card>
+
+      
+    </aside>
+  </div>
+</section>

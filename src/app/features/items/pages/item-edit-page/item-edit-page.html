@@ -1,0 +1,217 @@
+<section class="create-item-page">
+  <div class="page-loader-overlay" *ngIf="isSaving()">
+    <div class="page-loader">
+      <mat-spinner diameter="56"></mat-spinner>
+      <h3>Updating item...</h3>
+      <p>Please wait while we save your changes.</p>
+    </div>
+  </div>
+
+  <header class="page-header">
+    <p class="page-header__eyebrow">Inventory</p>
+    <h1 class="page-header__title">Edit Item</h1>
+    <p class="page-header__subtitle">
+      Update item details, inventory metrics, and operational status.
+    </p>
+  </header>
+
+  <div class="stepper-shell" [class.stepper-shell--loading]="isSaving()">
+    <mat-stepper linear class="item-stepper" [orientation]="stepperOrientation()">
+      <mat-step [stepControl]="itemDetailsGroup" label="Item Details">
+        <form [formGroup]="itemDetailsGroup" class="step-content">
+          <div class="step-content__header">
+            <h2>Item Details</h2>
+            <p>Edit the core information that identifies this item.</p>
+          </div>
+
+          <div class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Name</mat-label>
+              <input matInput formControlName="name" />
+              <mat-error *ngIf="itemDetailsGroup.controls.name.hasError('required')">
+                Name is required
+              </mat-error>
+              <mat-error *ngIf="itemDetailsGroup.controls.name.hasError('maxlength')">
+                Name must be 100 characters or less
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Brand</mat-label>
+              <input matInput formControlName="brand" />
+              <mat-error *ngIf="itemDetailsGroup.controls.brand.hasError('required')">
+                Brand is required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Gender</mat-label>
+              <input matInput formControlName="gender" />
+              <mat-error *ngIf="itemDetailsGroup.controls.gender.hasError('required')">
+                Gender is required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Class</mat-label>
+              <input matInput formControlName="class" />
+              <mat-error *ngIf="itemDetailsGroup.controls.class.hasError('required')">
+                Class is required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="form-field--full">
+              <mat-label>Description</mat-label>
+              <textarea matInput rows="5" formControlName="description"></textarea>
+              <mat-error *ngIf="itemDetailsGroup.controls.description.hasError('required')">
+                Description is required
+              </mat-error>
+              <mat-error *ngIf="itemDetailsGroup.controls.description.hasError('maxlength')">
+                Description must be 500 characters or less
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="step-actions">
+            <button mat-flat-button matStepperNext type="button" [disabled]="isSaving()">
+              Continue
+            </button>
+          </div>
+        </form>
+      </mat-step>
+
+      <mat-step [stepControl]="inventoryGroup" label="Inventory">
+        <form [formGroup]="inventoryGroup" class="step-content">
+          <div class="step-content__header">
+            <h2>Inventory</h2>
+            <p>Edit stock values and incoming supply metrics.</p>
+          </div>
+
+          <div class="metrics-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Quantity On Hand</mat-label>
+              <input matInput type="number" formControlName="qtyOnHand" />
+              <mat-error *ngIf="inventoryGroup.controls.qtyOnHand.hasError('required')">
+                Quantity on hand is required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Quantity On Water</mat-label>
+              <input matInput type="number" formControlName="qtyOnWater" />
+              <mat-error *ngIf="inventoryGroup.controls.qtyOnWater.hasError('required')">
+                Quantity on water is required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Quantity On Order</mat-label>
+              <input matInput type="number" formControlName="qtyOnOrder" />
+              <mat-error *ngIf="inventoryGroup.controls.qtyOnOrder.hasError('required')">
+                Quantity on order is required
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="step-actions step-actions--split">
+            <button mat-stroked-button matStepperPrevious type="button" [disabled]="isSaving()">
+              Back
+            </button>
+            <button mat-flat-button matStepperNext type="button" [disabled]="isSaving()">
+              Continue
+            </button>
+          </div>
+        </form>
+      </mat-step>
+
+      <mat-step [stepControl]="statusGroup" label="Status">
+        <form [formGroup]="statusGroup" class="step-content">
+          <div class="step-content__header">
+            <h2>Status</h2>
+            <p>Update the operational status for this item.</p>
+          </div>
+
+          <div class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Status</mat-label>
+              <mat-select formControlName="status">
+                <mat-option *ngFor="let status of statusOptions" [value]="status">
+                  {{ status }}
+                </mat-option>
+              </mat-select>
+              <mat-error *ngIf="statusGroup.controls.status.hasError('required')">
+                Status is required
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="step-actions step-actions--split">
+            <button mat-stroked-button matStepperPrevious type="button" [disabled]="isSaving()">
+              Back
+            </button>
+            <button mat-flat-button matStepperNext type="button" [disabled]="isSaving()">
+              Review
+            </button>
+          </div>
+        </form>
+      </mat-step>
+
+      <mat-step label="Review">
+        <div class="step-content">
+          <div class="step-content__header">
+            <h2>Review Changes</h2>
+            <p>Confirm the updated details before saving.</p>
+          </div>
+
+          <div class="review-grid">
+            <div class="review-card">
+              <span>Name</span>
+              <strong>{{ itemDetailsGroup.controls.name.value }}</strong>
+            </div>
+            <div class="review-card">
+              <span>Brand</span>
+              <strong>{{ itemDetailsGroup.controls.brand.value }}</strong>
+            </div>
+            <div class="review-card">
+              <span>Gender</span>
+              <strong>{{ itemDetailsGroup.controls.gender.value }}</strong>
+            </div>
+            <div class="review-card">
+              <span>Class</span>
+              <strong>{{ itemDetailsGroup.controls.class.value }}</strong>
+            </div>
+            <div class="review-card review-card--full">
+              <span>Description</span>
+              <strong>{{ itemDetailsGroup.controls.description.value }}</strong>
+            </div>
+            <div class="review-card">
+              <span>On Hand</span>
+              <strong>{{ inventoryGroup.controls.qtyOnHand.value }}</strong>
+            </div>
+            <div class="review-card">
+              <span>On Water</span>
+              <strong>{{ inventoryGroup.controls.qtyOnWater.value }}</strong>
+            </div>
+            <div class="review-card">
+              <span>On Order</span>
+              <strong>{{ inventoryGroup.controls.qtyOnOrder.value }}</strong>
+            </div>
+            <div class="review-card">
+              <span>Status</span>
+              <strong>{{ statusGroup.controls.status.value }}</strong>
+            </div>
+          </div>
+
+          <div class="step-actions step-actions--split">
+            <button mat-stroked-button matStepperPrevious type="button" [disabled]="isSaving()">
+              Back
+            </button>
+            <button mat-flat-button color="primary" type="button" (click)="onSubmit()" [disabled]="isSaving()">
+              Update Item
+            </button>
+          </div>
+        </div>
+      </mat-step>
+    </mat-stepper>
+  </div>
+</section>

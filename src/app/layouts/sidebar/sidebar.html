@@ -1,0 +1,74 @@
+<mat-sidenav-container class="shell-container">
+  <mat-sidenav #drawer mode="side" opened class="shell-sidenav">
+    <div class="sidenav-panel">
+      <div class="sidenav-header">
+        <div class="sidenav-header__eyebrow">Workspace</div>
+        <div class="sidenav-header__title">Interview Demo</div>
+      </div>
+
+      <div class="sidenav-section-label">Navigation</div>
+
+      <mat-nav-list class="sidenav-nav">
+        <a
+          mat-list-item
+          routerLink="/items"
+          routerLinkActive="active-link"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="closeSidebar(drawer)"
+        >
+          <mat-icon matListItemIcon>inventory_2</mat-icon>
+          <span matListItemTitle>Items</span>
+        </a>
+
+        <a
+          mat-list-item
+          routerLink="/items/new"
+          routerLinkActive="active-link"
+          (click)="closeSidebar(drawer)"
+        >
+          <mat-icon matListItemIcon>add_box</mat-icon>
+          <span matListItemTitle>Create Item</span>
+        </a>
+      </mat-nav-list>
+
+      <div class="sidenav-footer">
+        <div class="sidenav-footer__label">Environment</div>
+        <div class="sidenav-footer__value">Local Demo</div>
+      </div>
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <nav class="content-navbar">
+      <div class="content-navbar__left">
+        <button
+          mat-icon-button
+          type="button"
+          class="menu-toggle"
+          (click)="drawer.toggle()"
+          aria-label="Toggle navigation menu"
+        >
+          <mat-icon>menu</mat-icon>
+        </button>
+
+
+      </div>
+
+      <div class="content-navbar__right">
+        <div class="account-chip">
+          <div class="account-chip__avatar">A</div>
+          <div class="account-chip__meta">
+            <span class="account-chip__name">My Account</span>
+            <span class="account-chip__role">Administrator</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="page-content">
+      <div class="page-content__inner">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>
